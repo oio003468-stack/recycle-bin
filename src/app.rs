@@ -1,4 +1,4 @@
-//! 主界面：LINGSHI 回收站
+//! 主界面：回收站
 
 use std::collections::HashSet;
 use std::path::PathBuf;
@@ -798,9 +798,9 @@ impl eframe::App for RecycleApp {
     }
 }
 
-/// `LINGSHI_TRACE=1` 时按 epoch 毫秒打印阶段时间点，便于算各阶段耗时
+/// `RECYCLEBIN_TRACE=1` 时按 epoch 毫秒打印阶段时间点，便于算各阶段耗时
 fn trace_now(tag: &str) {
-    if std::env::var_os("LINGSHI_TRACE").is_some() {
+    if std::env::var_os("RECYCLEBIN_TRACE").is_some() {
         let ms = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_millis())

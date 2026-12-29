@@ -183,7 +183,7 @@ fn next_gen() -> u64 {
 }
 
 fn parse_workers() -> usize {
-    if let Some(n) = std::env::var("LINGSHI_WORKERS")
+    if let Some(n) = std::env::var("RECYCLEBIN_WORKERS")
         .ok()
         .and_then(|s| s.parse::<usize>().ok())
     {
@@ -198,7 +198,7 @@ fn parse_workers() -> usize {
 }
 
 fn trace_on() -> bool {
-    std::env::var_os("LINGSHI_TRACE").is_some()
+    std::env::var_os("RECYCLEBIN_TRACE").is_some()
 }
 
 // ---------------------------------------------------------------- 文案
@@ -1226,7 +1226,7 @@ fn do_empty_inner(
     }
 
     // 极速清空：只按名字配对 $R / $I（不解析 $I、不建 TrashItem），工作线程直接
-    // DeleteFileW / 迭代目录树；枚举与删除耗时见 LINGSHI_TRACE 的 fastdel trace。
+    // DeleteFileW / 迭代目录树；枚举与删除耗时见 RECYCLEBIN_TRACE 的 fastdel trace。
     // 界面流程（defer_records=true）：阻塞阶段只删占空间的 $R 载荷，$I 记录交给后台线程；
     // 测试 / 探针（false）：连 $I 一起同步删完再返回。
     let (report, _cleanup) = if defer_records {

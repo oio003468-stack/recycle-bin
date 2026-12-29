@@ -1,11 +1,11 @@
 [package]
-name = "lingshi"
+name = "recycle-bin"
 version = "1.0.0"
 edition = "2024"
-description = "LINGSHI 回收站 - 用 Rust 重构的 Windows 回收站管理器"
+description = "回收站 - 用 Rust 重构的 Windows 回收站管理器"
 
 [[bin]]
-name = "LINGSHI"
+name = "回收站"
 path = "src/main.rs"
 
 [dependencies]

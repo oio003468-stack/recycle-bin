@@ -5,10 +5,10 @@
 use std::fs;
 use std::path::PathBuf;
 
-use lingshi::backend;
+use recycle_bin::backend;
 
 fn tmp_root() -> PathBuf {
-    let p = std::env::temp_dir().join(format!("lingshi_smoke_{}", std::process::id()));
+    let p = std::env::temp_dir().join(format!("recyclebin_smoke_{}", std::process::id()));
     let _ = fs::remove_dir_all(&p);
     fs::create_dir_all(&p).unwrap();
     p

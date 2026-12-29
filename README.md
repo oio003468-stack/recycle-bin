@@ -16,7 +16,7 @@ A Windows Recycle Bin desktop manager built with **Rust + egui 0.38 (eframe / Gl
 - **Empty Recycle Bin**: one confirmation; a fast two-phase direct-delete engine removes the data (Win32 `DeleteFileW` / `RemoveDirectoryW`, up to 16 threads, 256-item chunks, iterative DFS for folder trees, reparse points unlinked without following them) while the `$I` records are cleaned up in the background.
 - **Open original location** from the context menu (disabled when the folder no longer exists).
 - **Single instance**: launching the Recycle Bin entry again brings the existing window to the front instead of opening a second one.
-- **11 languages**: 简体中文 (default), 繁體中文, English, 日本語, 한국어, Español, Français, Deutsch, Русский, Português, Italiano — switch from the language pill in the top bar; all UI text and the window title change instantly, and the choice is saved to `%LOCALAPPDATA%\LINGSHI\settings.txt`.
+- **11 languages**: 简体中文 (default), 繁體中文, English, 日本語, 한국어, Español, Français, Deutsch, Русский, Português, Italiano — switch from the language pill in the top bar; all UI text and the window title change instantly, and the choice is saved to `%LOCALAPPDATA%\RecycleBin\settings.txt`.
 
   <img src="docs/screenshots/38-language-menu.png" width="230" alt="Language switcher menu: 简体中文, 繁體中文, English, 日本語, 한국어, Español, Français, Deutsch, Русский, Português, Italiano" />
 
@@ -32,7 +32,7 @@ A Windows Recycle Bin desktop manager built with **Rust + egui 0.38 (eframe / Gl
 | Empty Recycle Bin (synthetic 5,700 items / 8,300 files & folders) | foreground delete 2.47 s (12 threads, 0 failures); background `$I` cleanup 1.86 s; UI usable again after 2.6 s |
 | Empty Recycle Bin (650k items, extrapolated) | old flow ~7–10 min → about 3.5–4.5 min, `$I` cleanup continues in the background |
 
-How it works: direct enumeration of `$Recycle.Bin\<SID>` (`FindFirstFileExW` with `FIND_FIRST_EX_LARGE_FETCH`), directory-signature based fast startup, a persistent index cache (`%LOCALAPPDATA%\LINGSHI\recycle-index.bin`, ~92 MB, safe to delete), parallel `$I` parsing with incremental display, and a direct Win32 delete engine. For the full engineering log see [docs/开发记录.md](docs/开发记录.md) (Chinese).
+How it works: direct enumeration of `$Recycle.Bin\<SID>` (`FindFirstFileExW` with `FIND_FIRST_EX_LARGE_FETCH`), directory-signature based fast startup, a persistent index cache (`%LOCALAPPDATA%\RecycleBin\recycle-index.bin`, ~92 MB, safe to delete), parallel `$I` parsing with incremental display, and a direct Win32 delete engine. For the full engineering log see [docs/开发记录.md](docs/开发记录.md) (Chinese).
 
 ## Screenshots
 
@@ -50,7 +50,7 @@ The same clip is also stored in the repository: [docs/demo/demo.mp4](docs/demo/d
 
 ## Quick start
 
-1. Download `LINGSHI.exe` (or build it yourself) and double-click it. Single portable file, no installation.
+1. Download `回收站.exe` (or build it yourself) and double-click it. Single portable file, no installation.
 2. Normal permissions are enough for listing, restoring, deleting and emptying. If you get "Access denied", run it as administrator.
 3. Optional — make the desktop Recycle Bin icon open this app (writes HKCU only, easy to undo):
 
@@ -63,8 +63,8 @@ powershell -ExecutionPolicy Bypass -File scripts\restore-recycle-bin.ps1   # und
 
 Notes:
 
-- The index cache lives at `%LOCALAPPDATA%\LINGSHI\recycle-index.bin` (rebuilds automatically if deleted).
-- Debug environment variables: `LINGSHI_TRACE=1` (timing logs), `LINGSHI_WORKERS=<n>` (parse workers), `LINGSHI_DEL_WORKERS=<n>` (delete workers), `LINGSHI_BIN_DIRS` (redirect to synthetic Recycle Bin folders for isolated tests).
+- The index cache lives at `%LOCALAPPDATA%\RecycleBin\recycle-index.bin` (rebuilds automatically if deleted).
+- Debug environment variables: `RECYCLEBIN_TRACE=1` (timing logs), `RECYCLEBIN_WORKERS=<n>` (parse workers), `RECYCLEBIN_DEL_WORKERS=<n>` (delete workers), `RECYCLEBIN_BIN_DIRS` (redirect to synthetic Recycle Bin folders for isolated tests).
 
 ## Build
 
@@ -72,7 +72,7 @@ Requirements: Rust stable (MSVC toolchain) + Visual Studio Build Tools (Windows 
 
 ```powershell
 cargo build --release
-Copy-Item target\release\LINGSHI.exe .\LINGSHI.exe -Force
+Copy-Item target\release\回收站.exe .\回收站.exe -Force
 ```
 
 Dependencies: `eframe 0.38.1` (Glow backend), `trash2 5.8.0`, `chrono 0.4`. Release profile: `opt-level = 3`, `lto = "thin"`, `codegen-units = 4`, `strip = true`, `panic = "abort"`; windowless GUI binary (`windows_subsystem = "windows"`).
@@ -87,7 +87,7 @@ cargo test --test backend_flow  # end-to-end backend test — WARNING: empties t
 ## Repository layout
 
 ```
-LINGSHI.exe                 Release executable (single file, portable)
+回收站.exe                 Release executable (single file, portable)
 Cargo.toml / Cargo.lock
 src/
   main.rs                   Entry: single-instance mutex + prewarm + Glow window (1120×720) + icon
@@ -127,7 +127,7 @@ docs/demo/demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 - **清空回收站**：确认后由极速删除引擎两阶段处理——Win32 `DeleteFileW` / `RemoveDirectoryW` 直删（最多 16 线程、256 项分块、目录树迭代 DFS、重解析点只删链接），`$I` 记录在后台线程清理。
 - **打开原位置**：右键菜单，原目录不存在时自动置灰。
 - **单实例**：再次从回收站入口启动，只把已有窗口带到前台，不会开第二个窗口。
-- **11 种语言**：简体中文（默认）、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Русский、Português、Italiano；顶栏语言胶囊实时切换，窗口标题同步切换，选择保存在 `%LOCALAPPDATA%\LINGSHI\settings.txt`。
+- **11 种语言**：简体中文（默认）、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Русский、Português、Italiano；顶栏语言胶囊实时切换，窗口标题同步切换，选择保存在 `%LOCALAPPDATA%\RecycleBin\settings.txt`。
 
   <img src="docs/screenshots/38-language-menu.png" width="230" alt="语言切换菜单：简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Русский、Português、Italiano" />
 
@@ -143,7 +143,7 @@ docs/demo/demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 | 清空回收站（合成 5,700 项 / 8,300 个文件与目录） | 前台删除 2.47 秒（12 线程，0 失败）；后台 `$I` 记录清理 1.86 秒；界面 2.6 秒后恢复可操作 |
 | 清空回收站（65 万项外推） | 旧流程约 7–10 分钟 → 约 3.5–4.5 分钟（`$I` 记录后台继续清） |
 
-实现要点：直接枚举 `$Recycle.Bin\<SID>`（`FindFirstFileExW` + `FIND_FIRST_EX_LARGE_FETCH`）、基于目录签名的快速启动、持久化索引缓存（`%LOCALAPPDATA%\LINGSHI\recycle-index.bin`，约 92 MB，可随时删除）、新条目后台并行解析并增量展示、清空 / 彻底删除走直删引擎。完整开发记录见 [docs/开发记录.md](docs/开发记录.md)。
+实现要点：直接枚举 `$Recycle.Bin\<SID>`（`FindFirstFileExW` + `FIND_FIRST_EX_LARGE_FETCH`）、基于目录签名的快速启动、持久化索引缓存（`%LOCALAPPDATA%\RecycleBin\recycle-index.bin`，约 92 MB，可随时删除）、新条目后台并行解析并增量展示、清空 / 彻底删除走直删引擎。完整开发记录见 [docs/开发记录.md](docs/开发记录.md)。
 
 ### 界面截图
 
@@ -161,7 +161,7 @@ https://github.com/user-attachments/assets/07530d45-ebd5-4e16-b486-2d26df28bb6f
 
 ### 快速开始
 
-1. 下载 `LINGSHI.exe`（或自行构建），双击运行即可。单文件绿色版，无需安装。
+1. 下载 `回收站.exe`（或自行构建），双击运行即可。单文件绿色版，无需安装。
 2. 列清单、还原、彻底删除、清空用普通权限即可；若遇到「访问被拒绝」，请右键「以管理员身份运行」。
 3. 可选 —— 让桌面「回收站」图标直接打开本程序（只写 HKCU，可一键撤销）：
 
@@ -174,8 +174,8 @@ powershell -ExecutionPolicy Bypass -File scripts\restore-recycle-bin.ps1   # 撤
 
 说明：
 
-- 索引缓存位于 `%LOCALAPPDATA%\LINGSHI\recycle-index.bin`，删除后会自动重建。
-- 调试用环境变量：`LINGSHI_TRACE=1`（各段耗时日志）、`LINGSHI_WORKERS=<n>`（解析线程数）、`LINGSHI_DEL_WORKERS=<n>`（删除线程数）、`LINGSHI_BIN_DIRS`（把回收站目录重定向到合成目录做隔离测试）。
+- 索引缓存位于 `%LOCALAPPDATA%\RecycleBin\recycle-index.bin`，删除后会自动重建。
+- 调试用环境变量：`RECYCLEBIN_TRACE=1`（各段耗时日志）、`RECYCLEBIN_WORKERS=<n>`（解析线程数）、`RECYCLEBIN_DEL_WORKERS=<n>`（删除线程数）、`RECYCLEBIN_BIN_DIRS`（把回收站目录重定向到合成目录做隔离测试）。
 
 ### 构建
 
@@ -183,7 +183,7 @@ powershell -ExecutionPolicy Bypass -File scripts\restore-recycle-bin.ps1   # 撤
 
 ```powershell
 cargo build --release
-Copy-Item target\release\LINGSHI.exe .\LINGSHI.exe -Force
+Copy-Item target\release\回收站.exe .\回收站.exe -Force
 ```
 
 依赖：`eframe 0.38.1`（Glow 后端）、`trash2 5.8.0`、`chrono 0.4`。release 配置：`opt-level = 3`、`lto = "thin"`、`codegen-units = 4`、`strip = true`、`panic = "abort"`；无控制台窗口（`windows_subsystem = "windows"`）。
@@ -198,7 +198,7 @@ cargo test --test backend_flow  # 后端全流程集成测试 —— 注意：�
 ### 目录结构
 
 ```
-LINGSHI.exe                 release 可执行文件（单文件）
+回收站.exe                 release 可执行文件（单文件）
 Cargo.toml / Cargo.lock
 src/
   main.rs                   入口：单实例互斥量 + 预热 + Glow 窗口（1120×720）+ 图标

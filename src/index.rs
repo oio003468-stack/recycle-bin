@@ -1,5 +1,5 @@
 //! 回收站索引缓存：`$I` 解析结果（原名 / 原位置 / 删除时间）与目录大小统计，
-//! 持久化到 `%LOCALAPPDATA%\LINGSHI\recycle-index.bin`。
+//! 持久化到 `%LOCALAPPDATA%\RecycleBin\recycle-index.bin`。
 //!
 //! 有了缓存后，每次启动只需确认回收站目录有没有变化（目录时间戳签名），
 //! 没变化就直接用缓存出列表（不枚举、不打开 `$I`）；
@@ -165,7 +165,7 @@ pub struct Cache {
 fn cache_path() -> Option<PathBuf> {
     let base = std::env::var_os("LOCALAPPDATA")?;
     let mut p = PathBuf::from(base);
-    p.push("LINGSHI");
+    p.push("RecycleBin");
     p.push("recycle-index.bin");
     Some(p)
 }
@@ -196,7 +196,7 @@ impl Cache {
             c.sig = sig;
             c.sorted = sorted;
         }
-        if std::env::var_os("LINGSHI_TRACE").is_some() {
+        if std::env::var_os("RECYCLEBIN_TRACE").is_some() {
             eprintln!(
                 "[trace] cache load: entries={} sorted={} ms={} (read {}ms, bytes={}, parse {}ms)",
                 c.entries.len(),
@@ -543,7 +543,7 @@ fn parse_cache(data: &[u8]) -> Option<(Vec<Entry>, Vec<(String, u64)>, bool)> {
         }
         all
     };
-    if std::env::var_os("LINGSHI_TRACE").is_some() {
+    if std::env::var_os("RECYCLEBIN_TRACE").is_some() {
         eprintln!(
             "[trace] cache parse: parts={}ms join={}ms threads={}",
             parts_ms,

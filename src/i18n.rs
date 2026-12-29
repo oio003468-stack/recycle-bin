@@ -1,7 +1,7 @@
 //! 界面多语言（i18n）
 //!
 //! - 默认简体中文；用户可在顶栏右侧语言菜单里切换，选择保存在
-//!   `%LOCALAPPDATA%\LINGSHI\settings.txt`（`lang=zh-CN` 这样的键值行）。
+//!   `%LOCALAPPDATA%\RecycleBin\settings.txt`（`lang=zh-CN` 这样的键值行）。
 //! - 所有语言共用 `Key` 枚举；每套语言是一张 `Texts` 静态表（字段缺一个都编译不过）。
 //! - 带占位符的文案统一用 `{}` 顺序占位，由 `fill` 填充；单元测试保证各语言占位符数量一致。
 
@@ -101,7 +101,7 @@ pub fn set(lang: Lang) {
 fn settings_path() -> Option<PathBuf> {
     let base = std::env::var_os("LOCALAPPDATA")?;
     let mut p = PathBuf::from(base);
-    p.push("LINGSHI");
+    p.push("RecycleBin");
     p.push("settings.txt");
     Some(p)
 }

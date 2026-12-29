@@ -144,7 +144,7 @@ fn wide(s: &str) -> Vec<u16> {
 }
 
 fn trace_on() -> bool {
-    std::env::var_os("LINGSHI_TRACE").is_some()
+    std::env::var_os("RECYCLEBIN_TRACE").is_some()
 }
 
 /// 给绝对路径加上 `\\?\` 前缀，绕过 260 字符路径限制
@@ -329,10 +329,10 @@ pub(crate) unsafe fn find_close(h: *mut c_void) {
     }
 }
 
-/// 调试 / 自动化验证用：`LINGSHI_BIN_DIRS` 用分号指定一组自定义“回收站目录”，
+/// 调试 / 自动化验证用：`RECYCLEBIN_BIN_DIRS` 用分号指定一组自定义“回收站目录”，
 /// 让整个应用（列表 / 刷新 / 清空）只读写这些目录，不碰真实回收站。正常使用不设置。
 fn env_bins() -> Option<Vec<String>> {
-    std::env::var("LINGSHI_BIN_DIRS").ok().and_then(|s| {
+    std::env::var("RECYCLEBIN_BIN_DIRS").ok().and_then(|s| {
         let v: Vec<String> = s
             .split(';')
             .map(|x| x.trim().to_owned())

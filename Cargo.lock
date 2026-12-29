@@ -1617,15 +1617,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d4a5ff6bcca6c4867b1c4fd4ef63e4db7436ef363e0ad7531d1558856bae64f4"
 
 [[package]]
-name = "lingshi"
-version = "1.0.0"
-dependencies = [
- "chrono",
- "eframe",
- "trash2",
-]
-
-[[package]]
 name = "linux-raw-sys"
 version = "0.4.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2400,6 +2391,15 @@ dependencies = [
  "once_cell",
  "smallvec",
  "yoke",
+]
+
+[[package]]
+name = "recycle-bin"
+version = "1.0.0"
+dependencies = [
+ "chrono",
+ "eframe",
+ "trash2",
 ]
 
 [[package]]

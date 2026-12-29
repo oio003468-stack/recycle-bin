@@ -1,4 +1,4 @@
-//! LINGSHI 回收站 — 用 Rust 重构的 Windows 回收站管理器
+//! 回收站 — 用 Rust 重构的 Windows 回收站管理器
 //!
 //! 入口：单实例检查 → 初始化窗口与主题 → 启动后台线程读取回收站。
 
@@ -8,7 +8,7 @@ use std::ffi::c_void;
 use std::ptr::{null, null_mut};
 
 use eframe::egui;
-use lingshi::{app, i18n, widgets};
+use recycle_bin::{app, i18n, widgets};
 
 fn main() -> eframe::Result {
     // 读取上次选择的界面语言（没有则默认简体中文）
@@ -21,14 +21,14 @@ fn main() -> eframe::Result {
     }
 
     // 窗口 / 渲染器初始化要几百毫秒：趁这段时间让后台线程先把索引缓存和列表预热好
-    if std::env::var_os("LINGSHI_TRACE").is_some() {
+    if std::env::var_os("RECYCLEBIN_TRACE").is_some() {
         let ms = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_millis())
             .unwrap_or(0);
         eprintln!("[trace] main t={ms}");
     }
-    lingshi::backend::prewarm();
+    recycle_bin::backend::prewarm();
 
     let title = i18n::t(i18n::Key::AppTitle);
     let options = eframe::NativeOptions {
@@ -66,17 +66,16 @@ fn claim_single_instance() -> Option<*mut c_void> {
         fn FindWindowW(class: *const u16, title: *const u16) -> *mut c_void;
     }
 
-    let name = wide("Local\\LINGSHI_RecycleBin_SingleInstance");
+    let name = wide("Local\\RecycleBin_SingleInstance");
     unsafe {
         // 句柄在进程存活期间一直持有，进程退出时由系统回收
         let _mutex = CreateMutexW(null(), 0, name.as_ptr());
         if GetLastError() == 183 {
-            // ERROR_ALREADY_EXISTS：窗口标题随界面语言变化，逐个语言标题查找，兼容旧标题
-            let mut candidates: Vec<String> = i18n::Lang::ALL
+            // ERROR_ALREADY_EXISTS：窗口标题随界面语言变化，逐个语言标题查找
+            let candidates: Vec<String> = i18n::Lang::ALL
                 .iter()
                 .map(|&l| i18n::text(l, i18n::Key::AppTitle).to_owned())
                 .collect();
-            candidates.push("LINGSHI 回收站".to_owned());
             for t in candidates {
                 let title = wide(&t);
                 let hwnd = FindWindowW(null(), title.as_ptr());

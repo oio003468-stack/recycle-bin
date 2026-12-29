@@ -6,7 +6,7 @@
 //! - 目录树用自建**迭代 DFS**：枚举时直接用 `WIN32_FIND_DATAW` 的属性判断目录 / 只读 /
 //!   重解析点，不再对每个子项额外 stat；删除顺序为后序（子先删、目录后删）；
 //! - 每线程复用 UTF-16 缓冲（verbatim `\\?\` 路径），逐文件零堆分配；
-//! - 线程数默认与逻辑核数相当（可用 `LINGSHI_DEL_WORKERS` 覆盖），256 项一段批量取任务；
+//! - 线程数默认与逻辑核数相当（可用 `RECYCLEBIN_DEL_WORKERS` 覆盖），256 项一段批量取任务；
 //! - 可选进度回调（由调用方节流），清空时底部状态栏实时显示已清理数量。
 
 use std::collections::HashMap;
@@ -75,11 +75,11 @@ unsafe extern "system" {
     fn CloseHandle(h_object: *mut c_void) -> i32;
 }
 
-/// 是否用 POSIX 语义删除普通文件（`LINGSHI_DEL_MODE=posix` 开启；默认关闭）
+/// 是否用 POSIX 语义删除普通文件（`RECYCLEBIN_DEL_MODE=posix` 开启；默认关闭）
 fn posix_mode() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| {
-        std::env::var("LINGSHI_DEL_MODE")
+        std::env::var("RECYCLEBIN_DEL_MODE")
             .map(|v| v.eq_ignore_ascii_case("posix"))
             .unwrap_or(false)
     })
@@ -136,9 +136,9 @@ pub fn error_text(code: u32) -> String {
     std::io::Error::from_raw_os_error(code as i32).to_string()
 }
 
-/// 默认删除线程数：逻辑核数（2..=16），`LINGSHI_DEL_WORKERS` 可覆盖
+/// 默认删除线程数：逻辑核数（2..=16），`RECYCLEBIN_DEL_WORKERS` 可覆盖
 pub fn default_workers() -> usize {
-    if let Ok(v) = std::env::var("LINGSHI_DEL_WORKERS") {
+    if let Ok(v) = std::env::var("RECYCLEBIN_DEL_WORKERS") {
         if let Ok(n) = v.parse::<usize>() {
             if (1..=128).contains(&n) {
                 return n;
@@ -594,7 +594,7 @@ pub struct EmptyReport {
 }
 
 fn trace_on() -> bool {
-    std::env::var_os("LINGSHI_TRACE").is_some()
+    std::env::var_os("RECYCLEBIN_TRACE").is_some()
 }
 
 /// 后台清理 `$I` 记录的结果
@@ -821,7 +821,7 @@ fn empty_bins_impl(
     let cleanup = if defer_records {
         let cleanup_workers = workers.min(8);
         std::thread::Builder::new()
-            .name("lingshi-record-cleanup".into())
+            .name("recyclebin-record-cleanup".into())
             .spawn(move || run_cleanup(job, cleanup_workers))
             .ok()
             .map(|handle| Cleanup {
@@ -965,7 +965,7 @@ mod tests {
     use std::path::PathBuf;
 
     fn tmpdir(tag: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("lingshi-fastdel-{tag}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("recyclebin-fastdel-{tag}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         d

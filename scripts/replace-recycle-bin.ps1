@@ -1,8 +1,8 @@
-# 将当前用户的“回收站”打开动作重定向到 LINGSHI 回收站（仅写 HKCU，可随时用 restore-recycle-bin.ps1 撤销）
+﻿# 将当前用户的“回收站”打开动作重定向到 回收站（仅写 HKCU，可随时用 restore-recycle-bin.ps1 撤销）
 # 原理：为回收站 CLSID 增加 shell\open\command，并把默认动词设为 open。
 $ErrorActionPreference = 'Stop'
 $clsid = '{645FF040-5081-101B-9F08-00AA002F954E}'
-$exe = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\LINGSHI.exe')).Path
+$exe = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\回收站.exe')).Path
 $base = "HKCU:\Software\Classes\CLSID\$clsid"
 New-Item -Path "$base\shell\open\command" -Force | Out-Null
 Set-ItemProperty -LiteralPath "$base\shell" -Name '(default)' -Value 'open'
