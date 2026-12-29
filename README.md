@@ -2,7 +2,9 @@
 
 **English** | [简体中文](#简体中文)
 
-A Windows Recycle Bin desktop manager rebuilt from scratch in **Rust + egui 0.38 (eframe / Glow OpenGL)**. It reads and writes the real Windows Recycle Bin (`$I` / `$R` records in `$Recycle.Bin` on every drive) directly and can replace the built-in Recycle Bin window. Single portable executable (~7.3 MB), no installation.
+AI tools have left piles of discarded files behind, and the built-in Recycle Bin became slow to read and slow to empty. Following the community's Rust-rewrite approach, this project rebuilds it from scratch in Rust, with thorough optimization and multi-language switching.
+
+A Windows Recycle Bin desktop manager built with **Rust + egui 0.38 (eframe / Glow OpenGL)**. It reads and writes the real Windows Recycle Bin (`$I` / `$R` records in `$Recycle.Bin` on every drive) directly and can replace the built-in Recycle Bin window. Single portable executable (~7.3 MB), no installation.
 
 ## Features
 
@@ -35,6 +37,9 @@ How it works: direct enumeration of `$Recycle.Bin\<SID>` (`FindFirstFileExW` wit
 |---|---|
 | ![简体中文界面](docs/screenshots/28-lang-zh.png) | ![English UI](docs/screenshots/30-lang-en.png) |
 
+**Language switcher — 11 languages:**
+
+<img src="docs/screenshots/38-language-menu.png" width="230" alt="Language switcher menu: 简体中文, 繁體中文, English, 日本語, 한국어, Español, Français, Deutsch, Русский, Português, Italiano" />
 More in [`docs/screenshots`](docs/screenshots): list, search, context menu, restore, conflict prompt, delete confirmation, empty progress, and all 11 languages.
 
 ## Demo video
@@ -95,7 +100,7 @@ src/
   theme.rs / widgets.rs     Colors, fonts, custom-drawn widgets
 tests/backend_flow.rs       End-to-end integration test
 scripts/                    Apply / undo the Recycle Bin entry replacement (HKCU)
-docs/screenshots/           Real screenshots (01–37)
+docs/screenshots/           Real screenshots (01–38)
 docs/开发记录.md             Full engineering log (Chinese)
 docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 ```
@@ -107,6 +112,8 @@ docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 ---
 
 ## 简体中文
+
+由于 AI 生产的废弃资料有点多，原版回收站读取文件过慢，清空速度也降低了，根据大佬们 Rust 重构的思路也进行了 Rust 重构并进行了全面优化，适配多种语言切换。
 
 用 **Rust + egui 0.38（eframe / Glow OpenGL）** 从零重构的 Windows 回收站桌面管理器：直接读写系统回收站（各驱动器 `$Recycle.Bin` 里的 `$I` / `$R` 记录），可以替代系统自带的「回收站」窗口。单文件绿色版（约 7.3 MB），免安装。
 
@@ -141,6 +148,9 @@ docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 |---|---|
 | ![简体中文界面](docs/screenshots/28-lang-zh.png) | ![English UI](docs/screenshots/30-lang-en.png) |
 
+**语言切换菜单 —— 11 种语言：**
+
+<img src="docs/screenshots/38-language-menu.png" width="230" alt="语言切换菜单：简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Русский、Português、Italiano" />
 更多截图在 [`docs/screenshots`](docs/screenshots)：列表、搜索、右键菜单、还原、冲突提示、彻底删除确认、清空进度以及 11 种语言界面。
 
 ### 演示视频
@@ -201,7 +211,7 @@ src/
   theme.rs / widgets.rs     配色、字体与自绘控件
 tests/backend_flow.rs       后端全流程集成测试
 scripts/                    应用 / 撤销「回收站」入口替换（HKCU）
-docs/screenshots/           实机截图（01–37）
+docs/screenshots/           实机截图（01–38）
 docs/开发记录.md             完整开发记录
 docs/demo/lingshi-demo.mp4  演示视频（网页可播放 H.264，约 1.7 MB）
 ```
