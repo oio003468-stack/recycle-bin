@@ -2,7 +2,7 @@
 
 **English** | [简体中文](#简体中文)
 
-AI tools have left piles of discarded files behind, and the built-in Recycle Bin became slow to read and slow to empty. Following the community's Rust-rewrite approach, this project rebuilds it from scratch in Rust, with thorough optimization and multi-language switching.
+Because AI-generated leftover files have piled up, the built-in Recycle Bin has become slow to read and slower to empty. Following the community's Rust-rewrite approach, this project is rebuilt from scratch in Rust with thorough optimization and multi-language switching — entirely AI-made.
 
 A Windows Recycle Bin desktop manager built with **Rust + egui 0.38 (eframe / Glow OpenGL)**. It reads and writes the real Windows Recycle Bin (`$I` / `$R` records in `$Recycle.Bin` on every drive) directly and can replace the built-in Recycle Bin window. Single portable executable (~7.3 MB), no installation.
 
@@ -17,6 +17,9 @@ A Windows Recycle Bin desktop manager built with **Rust + egui 0.38 (eframe / Gl
 - **Open original location** from the context menu (disabled when the folder no longer exists).
 - **Single instance**: launching the Recycle Bin entry again brings the existing window to the front instead of opening a second one.
 - **11 languages**: 简体中文 (default), 繁體中文, English, 日本語, 한국어, Español, Français, Deutsch, Русский, Português, Italiano — switch from the language pill in the top bar; all UI text and the window title change instantly, and the choice is saved to `%LOCALAPPDATA%\LINGSHI\settings.txt`.
+
+  <img src="docs/screenshots/38-language-menu.png" width="230" alt="Language switcher menu: 简体中文, 繁體中文, English, 日本語, 한국어, Español, Français, Deutsch, Русский, Português, Italiano" />
+
 - **Background operations**: work runs on background threads with status-bar progress and toast feedback.
 
 ## Performance (measured on a real Recycle Bin with 652,370 items)
@@ -37,9 +40,6 @@ How it works: direct enumeration of `$Recycle.Bin\<SID>` (`FindFirstFileExW` wit
 |---|---|
 | ![简体中文界面](docs/screenshots/28-lang-zh.png) | ![English UI](docs/screenshots/30-lang-en.png) |
 
-**Language switcher — 11 languages:**
-
-<img src="docs/screenshots/38-language-menu.png" width="230" alt="Language switcher menu: 简体中文, 繁體中文, English, 日本語, 한국어, Español, Français, Deutsch, Русский, Português, Italiano" />
 More in [`docs/screenshots`](docs/screenshots): list, search, context menu, restore, conflict prompt, delete confirmation, empty progress, and all 11 languages.
 
 ## Demo video
@@ -113,7 +113,7 @@ docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 
 ## 简体中文
 
-由于 AI 生产的废弃资料有点多，原版回收站读取文件过慢，清空速度也降低了，根据大佬们 Rust 重构的思路也进行了 Rust 重构并进行了全面优化，适配多种语言切换。
+由于AI生产的废弃资料有点多，原版回收站读取文件过慢，清空速度也降低了，根据大佬们Rust 重构的思路也进行了Rust 重构并进行了全面优化，适配多种语言切换，全AI制作生成。
 
 用 **Rust + egui 0.38（eframe / Glow OpenGL）** 从零重构的 Windows 回收站桌面管理器：直接读写系统回收站（各驱动器 `$Recycle.Bin` 里的 `$I` / `$R` 记录），可以替代系统自带的「回收站」窗口。单文件绿色版（约 7.3 MB），免安装。
 
@@ -128,6 +128,9 @@ docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 - **打开原位置**：右键菜单，原目录不存在时自动置灰。
 - **单实例**：再次从回收站入口启动，只把已有窗口带到前台，不会开第二个窗口。
 - **11 种语言**：简体中文（默认）、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Русский、Português、Italiano；顶栏语言胶囊实时切换，窗口标题同步切换，选择保存在 `%LOCALAPPDATA%\LINGSHI\settings.txt`。
+
+  <img src="docs/screenshots/38-language-menu.png" width="230" alt="语言切换菜单：简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Русский、Português、Italiano" />
+
 - **后台执行**：耗时操作在后台线程执行，底栏进度 + Toast 提示结果。
 
 ### 性能（本机真实回收站 652,370 条实测）
@@ -148,9 +151,6 @@ docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 |---|---|
 | ![简体中文界面](docs/screenshots/28-lang-zh.png) | ![English UI](docs/screenshots/30-lang-en.png) |
 
-**语言切换菜单 —— 11 种语言：**
-
-<img src="docs/screenshots/38-language-menu.png" width="230" alt="语言切换菜单：简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Русский、Português、Italiano" />
 更多截图在 [`docs/screenshots`](docs/screenshots)：列表、搜索、右键菜单、还原、冲突提示、彻底删除确认、清空进度以及 11 种语言界面。
 
 ### 演示视频
