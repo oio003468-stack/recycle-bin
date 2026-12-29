@@ -39,7 +39,9 @@ More in [`docs/screenshots`](docs/screenshots): list, search, context menu, rest
 
 ## Demo video
 
-[Watch the demo video — docs/demo/lingshi-demo.mp4 (MP4 · 1600×1000 · 30 fps · ~1.7 MB, plays right in the browser)](docs/demo/lingshi-demo.mp4)
+https://github.com/user-attachments/assets/07530d45-ebd5-4e16-b486-2d26df28bb6f
+
+The same clip is also stored in the repository: [docs/demo/lingshi-demo.mp4](docs/demo/lingshi-demo.mp4) (MP4 · 1600×1000 · 30 fps · H.264 · ~1.7 MB, compressed from the 23 MB original for in-browser playback).
 
 ## Quick start
 
@@ -143,7 +145,9 @@ docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 
 ### 演示视频
 
-[观看演示视频 — docs/demo/lingshi-demo.mp4（MP4 · 1600×1000 · 30fps · 约 1.7 MB，可直接在网页里播放）](docs/demo/lingshi-demo.mp4)
+https://github.com/user-attachments/assets/07530d45-ebd5-4e16-b486-2d26df28bb6f
+
+同一段视频也保存在仓库里：[docs/demo/lingshi-demo.mp4](docs/demo/lingshi-demo.mp4)（MP4 · 1600×1000 · 30fps · H.264 · 约 1.7 MB，由 23 MB 原片压缩而来，便于网页直接播放）。
 
 ### 快速开始
 
