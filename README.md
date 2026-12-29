@@ -1,4 +1,4 @@
-# LINGSHI Recycle Bin (LINGSHI 回收站)
+# 回收站 · Recycle Bin
 
 **English** | [简体中文](#简体中文)
 
@@ -46,13 +46,13 @@ More in [`docs/screenshots`](docs/screenshots): list, search, context menu, rest
 
 https://github.com/user-attachments/assets/07530d45-ebd5-4e16-b486-2d26df28bb6f
 
-The same clip is also stored in the repository: [docs/demo/lingshi-demo.mp4](docs/demo/lingshi-demo.mp4) (MP4 · 1600×1000 · 30 fps · H.264 · ~1.7 MB, compressed from the 23 MB original for in-browser playback).
+The same clip is also stored in the repository: [docs/demo/demo.mp4](docs/demo/demo.mp4) (MP4 · 1600×1000 · 30 fps · H.264 · ~1.7 MB, compressed from the 23 MB original for in-browser playback).
 
 ## Quick start
 
 1. Download `LINGSHI.exe` (or build it yourself) and double-click it. Single portable file, no installation.
 2. Normal permissions are enough for listing, restoring, deleting and emptying. If you get "Access denied", run it as administrator.
-3. Optional — make the desktop Recycle Bin icon open LINGSHI (writes HKCU only, easy to undo):
+3. Optional — make the desktop Recycle Bin icon open this app (writes HKCU only, easy to undo):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\replace-recycle-bin.ps1   # apply
@@ -102,7 +102,7 @@ tests/backend_flow.rs       End-to-end integration test
 scripts/                    Apply / undo the Recycle Bin entry replacement (HKCU)
 docs/screenshots/           Real screenshots (01–38)
 docs/开发记录.md             Full engineering log (Chinese)
-docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
+docs/demo/demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 ```
 
 ## License
@@ -157,13 +157,13 @@ docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 
 https://github.com/user-attachments/assets/07530d45-ebd5-4e16-b486-2d26df28bb6f
 
-同一段视频也保存在仓库里：[docs/demo/lingshi-demo.mp4](docs/demo/lingshi-demo.mp4)（MP4 · 1600×1000 · 30fps · H.264 · 约 1.7 MB，由 23 MB 原片压缩而来，便于网页直接播放）。
+同一段视频也保存在仓库里：[docs/demo/demo.mp4](docs/demo/demo.mp4)（MP4 · 1600×1000 · 30fps · H.264 · 约 1.7 MB，由 23 MB 原片压缩而来，便于网页直接播放）。
 
 ### 快速开始
 
 1. 下载 `LINGSHI.exe`（或自行构建），双击运行即可。单文件绿色版，无需安装。
 2. 列清单、还原、彻底删除、清空用普通权限即可；若遇到「访问被拒绝」，请右键「以管理员身份运行」。
-3. 可选 —— 让桌面「回收站」图标直接打开 LINGSHI（只写 HKCU，可一键撤销）：
+3. 可选 —— 让桌面「回收站」图标直接打开本程序（只写 HKCU，可一键撤销）：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\replace-recycle-bin.ps1   # 应用替换
@@ -213,7 +213,7 @@ tests/backend_flow.rs       后端全流程集成测试
 scripts/                    应用 / 撤销「回收站」入口替换（HKCU）
 docs/screenshots/           实机截图（01–38）
 docs/开发记录.md             完整开发记录
-docs/demo/lingshi-demo.mp4  演示视频（网页可播放 H.264，约 1.7 MB）
+docs/demo/demo.mp4  演示视频（网页可播放 H.264，约 1.7 MB）
 ```
 
 ### 许可证
