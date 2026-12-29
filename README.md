@@ -39,7 +39,7 @@ More in [`docs/screenshots`](docs/screenshots): list, search, context menu, rest
 
 ## Demo video
 
-[Watch the demo video — docs/demo/lingshi-demo.m4v (m4v, ~23 MB)](docs/demo/lingshi-demo.m4v)
+[Watch the demo video — docs/demo/lingshi-demo.mp4 (MP4 · 1600×1000 · 30 fps · ~1.7 MB, plays right in the browser)](docs/demo/lingshi-demo.mp4)
 
 ## Quick start
 
@@ -95,7 +95,7 @@ tests/backend_flow.rs       End-to-end integration test
 scripts/                    Apply / undo the Recycle Bin entry replacement (HKCU)
 docs/screenshots/           Real screenshots (01–37)
 docs/开发记录.md             Full engineering log (Chinese)
-docs/demo/lingshi-demo.m4v  Demo video
+docs/demo/lingshi-demo.mp4  Demo video (web-friendly H.264, ~1.7 MB)
 ```
 
 ## License
@@ -143,7 +143,7 @@ docs/demo/lingshi-demo.m4v  Demo video
 
 ### 演示视频
 
-[观看演示视频 — docs/demo/lingshi-demo.m4v（m4v，约 23 MB）](docs/demo/lingshi-demo.m4v)
+[观看演示视频 — docs/demo/lingshi-demo.mp4（MP4 · 1600×1000 · 30fps · 约 1.7 MB，可直接在网页里播放）](docs/demo/lingshi-demo.mp4)
 
 ### 快速开始
 
@@ -199,7 +199,7 @@ tests/backend_flow.rs       后端全流程集成测试
 scripts/                    应用 / 撤销「回收站」入口替换（HKCU）
 docs/screenshots/           实机截图（01–37）
 docs/开发记录.md             完整开发记录
-docs/demo/lingshi-demo.m4v  演示视频
+docs/demo/lingshi-demo.mp4  演示视频（网页可播放 H.264，约 1.7 MB）
 ```
 
 ### 许可证
