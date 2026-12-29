@@ -1,0 +1,19 @@
+# Build artifacts
+/target/
+/toolchain/
+**/*.pdb
+**/*.ilk
+**/*.exp
+**/*.lib
+
+# Local IDE / OS files
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Downloaded / local-only caches
+recycle-index.bin
