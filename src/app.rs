@@ -168,6 +168,7 @@ impl RecycleApp {
         let (tx, rx) = channel();
         let ctx = cc.egui_ctx.clone();
         backend::spawn_refresh(tx.clone(), ctx.clone(), false);
+        backend::spawn_orphan_cleanup(ctx.clone());
         Self {
             ctx,
             tx,

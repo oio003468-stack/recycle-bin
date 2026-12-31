@@ -676,6 +676,21 @@ fn run_cleanup(job: CleanupJob, workers: usize) -> CleanupStats {
                                 skip += 1;
                                 continue;
                             }
+                        } else if t.i_len > 2 {
+                            // 孤儿 `$I`：删前再确认一次其 `$R` 真的不存在（扫描之后可能有新条目复用了同名）
+                            sc.path.clear();
+                            sc.path.extend_from_slice(prefix);
+                            sc.path.push(b'$' as u16);
+                            sc.path.push(b'R' as u16);
+                            sc.path.extend_from_slice(
+                                &job.names[t.i_off as usize + 2..t.i_off as usize + t.i_len as usize],
+                            );
+                            sc.path.push(0);
+                            if unsafe { GetFileAttributesW(sc.path.as_ptr()) } != INVALID_FILE_ATTRIBUTES
+                            {
+                                skip += 1;
+                                continue;
+                            }
                         }
                         if t.i_len > 0 {
                             sc.path.clear();
@@ -868,6 +883,35 @@ pub fn empty_bins_deferred(
     empty_bins_impl(bins, workers, progress, true)
 }
 
+/// 只清理孤儿 `$I` 记录（配对 `$R` 早已不存在的索引文件）。
+/// 用途：清空回收站时窗口在后台 `$I` 清理完成前被关闭 / 进程异常退出后，
+/// 下次启动自动收尾；也避免残留的孤儿 `$I` 让 Windows 判定“回收站已损坏”。
+/// 只删孤儿记录，任何仍有 `$R` 的条目一律不动。
+pub fn clean_orphans(bins: &[String], workers: usize) -> CleanupStats {
+    let bs = scan_bins(bins);
+    let orphans: Vec<Task> = bs
+        .tasks
+        .into_iter()
+        .filter(|t| t.r_len == 0 && t.i_len > 2)
+        .collect();
+    let total = orphans.len();
+    if total == 0 {
+        return CleanupStats {
+            records: 0,
+            skipped: 0,
+            failures: 0,
+            ms: 0,
+        };
+    }
+    let job = CleanupJob {
+        prefixes: bs.prefixes,
+        names: bs.names,
+        tasks: orphans,
+        failed: vec![false; total],
+    };
+    run_cleanup(job, workers)
+}
+
 // ---------------------------------------------------------------- 彻底删除（按路径批量）
 
 pub struct DeleteReport {
@@ -1008,6 +1052,33 @@ mod tests {
         for n in ["$RAAAAAA.txt", "$IAAAAAA.txt", "$RBBBBBB.bin", "$IBBBBBB.bin", "$RCCCCCC", "$ICCCCCC"] {
             assert!(!root.join(n).exists(), "{n} 应已删除");
         }
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn clean_orphans_only_removes_unpaired_records() {
+        let root = tmpdir("orphans");
+        // 孤儿 $I：没有对应 $R → 应删除
+        fs::write(root.join("$IORPHAN1.bin"), b"rec").unwrap();
+        fs::write(root.join("$I0RG2.bin"), b"rec").unwrap();
+        // 正常的 $R+$I 对 → 都不能动
+        fs::write(root.join("$RGOOD01.txt"), b"data").unwrap();
+        fs::write(root.join("$IGOOD01.txt"), b"rec").unwrap();
+        // 无关文件 → 不能动
+        fs::write(root.join("desktop.ini"), b"keep").unwrap();
+
+        let bins = vec![root.to_string_lossy().to_string()];
+        let st = clean_orphans(&bins, 4);
+        assert_eq!(st.records, 2);
+        assert_eq!(st.failures, 0);
+        assert!(!root.join("$IORPHAN1.bin").exists());
+        assert!(!root.join("$I0RG2.bin").exists());
+        assert!(root.join("$RGOOD01.txt").exists());
+        assert!(root.join("$IGOOD01.txt").exists());
+        assert!(root.join("desktop.ini").exists());
+        // 再跑一次无事可做
+        let st2 = clean_orphans(&bins, 4);
+        assert_eq!(st2.records, 0);
         let _ = fs::remove_dir_all(&root);
     }
 

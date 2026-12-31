@@ -1342,3 +1342,24 @@ pub fn do_empty(total_items: usize, total_bytes: u64) -> (Outcome, Result<Snapsh
     let out = do_empty_inner(total_items, total_bytes, None, false);
     (out, list_snapshot())
 }
+
+/// 启动自检：后台清理上一轮清空被中途关闭 / 异常退出遗留的孤儿 `$I` 记录。
+/// 只删除没有配对 `$R` 的 `$I`，仍可还原的条目一律不动；不阻塞界面启动。
+pub fn spawn_orphan_cleanup(ctx: egui::Context) {
+    std::thread::spawn(move || {
+        let bins = match scan::bin_dirs() {
+            Ok(b) if !b.is_empty() => b,
+            _ => return,
+        };
+        let stats = fastdel::clean_orphans(&bins, fastdel::default_workers());
+        if stats.records > 0 || stats.failures > 0 || stats.skipped > 0 {
+            if trace_on() {
+                eprintln!(
+                    "[trace] orphan cleanup: records={} skipped={} fail={} ms={}",
+                    stats.records, stats.skipped, stats.failures, stats.ms
+                );
+            }
+            ctx.request_repaint();
+        }
+    });
+}
